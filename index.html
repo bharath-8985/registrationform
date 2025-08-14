@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 20px;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .gender-options {
+      display: flex;
+      gap: 10px;
+      margin-top: 5px;
+    }
+    .buttons {
+      margin-top: 15px;
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    button.reset-btn {
+      background: #f44336;
+    }
+    #output {
+      margin-top: 20px;
+      padding: 10px;
+      background: #e8f5e9;
+      border: 1px solid #c8e6c9;
+      border-radius: 4px;
+    }
+    .terms-box {
+      font-size: 12px;
+      background: #f0f0f0;
+      padding: 8px;
+      border-radius: 4px;
+      margin-top: 5px;
+      max-height: 100px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Registration Form</h2>
+  <form id="regForm">
+    <label>First Name:</label>
+    <input type="text" id="firstName" placeholder="Enter your first name" required>
+
+    <label>Last Name:</label>
+    <input type="text" id="lastName" placeholder="Enter your last name" required>
+
+    <label>Username:</label>
+    <input type="text" id="username" placeholder="Choose a username" required>
+
+    <label>Email Address:</label>
+    <input type="email" id="email" placeholder="Enter your email address" required>
+
+    <label>Password:</label>
+    <input type="password" id="password" placeholder="Enter your password" required>
+
+    <label>Confirm Password:</label>
+    <input type="password" id="confirmPassword" placeholder="Re-enter your password" required>
+
+    <label>Date of Birth:</label>
+    <input type="date" id="dob" required>
+
+    <label>Gender:</label>
+    <div class="gender-options">
+      <label><input type="radio" name="gender" value="Male" required> Male</label>
+      <label><input type="radio" name="gender" value="Female"> Female</label>
+      <label><input type="radio" name="gender" value="Others"> Others</label>
+    </div>
+
+    <label>Country/Location:</label>
+    <select id="country" required>
+      <option value="" disabled selected>Select your country</option>
+      <option>India</option>
+      <option>USA</option>
+      <option>UK</option>
+      <option>Australia</option>
+      <option>Canada</option>
+      <option>Germany</option>
+    </select>
+
+    <label>Graduation:</label>
+    <select id="graduation" required>
+      <option value="" disabled selected>Select your graduation</option>
+      <option>B.Tech</option>
+      <option>M.Tech</option>
+      <option>Ph.D</option>
+      <option>Degree</option>
+    </select>
+
+    <label>Entrance Year:</label>
+    <select id="entranceYear" required>
+      <option value="" disabled selected>Select entrance year</option>
+      <option>2019</option>
+      <option>2020</option>
+      <option>2021</option>
+      <option>2022</option>
+      <option>2023</option>
+      <option>2024</option>
+    </select>
+
+    <label>Branch:</label>
+    <select id="branch" required>
+      <option value="" disabled selected>Select your branch</option>
+      <option>CSE</option>
+      <option>AIDS</option>
+      <option>ECE</option>
+      <option>EEE</option>
+      <option>Civil</option>
+      <option>Mech</option>
+      <option>IT</option>
+      <option>AIML</option>
+    </select>
+
+    <label>Terms & Conditions:</label>
+    <div class="terms-box">
+      <p>1. You agree to provide accurate and truthful information during registration.</p>
+      <p>2. Your personal details will be used only for account purposes and not shared without consent.</p>
+      <p>3. You are responsible for maintaining the confidentiality of your account.</p>
+      <p>4. The service provider is not liable for any misuse of your account credentials.</p>
+      <p>5. By registering, you agree to receive occasional service-related updates.</p>
+    </div>
+
+    <label><input type="checkbox" id="terms" required> I agree to the Terms & Conditions</label>
+
+    <div class="buttons">
+      <button type="submit">Submit</button>
+      <button type="reset" class="reset-btn">Reset</button>
+    </div>
+  </form>
+
+  <div id="output"></div>
+</div>
+
+<script>
+  document.getElementById('regForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    let pass = document.getElementById('password').value;
+    let confirmPass = document.getElementById('confirmPassword').value;
+    if (pass !== confirmPass) {
+      alert("Passwords do not match!");
+      return;
+    }
+
+    alert("You've registered successfully");
+
+    let firstName = document.getElementById('firstName').value;
+    let lastName = document.getElementById('lastName').value;
+    let username = document.getElementById('username').value;
+    let email = document.getElementById('email').value;
+    let dob = document.getElementById('dob').value;
+    let gender = document.querySelector('input[name="gender"]:checked').value;
+    let country = document.getElementById('country').value;
+    let graduation = document.getElementById('graduation').value;
+    let entranceYear = document.getElementById('entranceYear').value;
+    let branch = document.getElementById('branch').value;
+
+    document.getElementById('output').innerHTML = `
+      <h3>Thank you for registering!</h3>
+      <p><strong>Full Name:</strong> ${firstName} ${lastName}</p>
+      <p><strong>Username:</strong> ${username}</p>
+      <p><strong>Email:</strong> ${email}</p>
+      <p><strong>Date of Birth:</strong> ${dob}</p>
+      <p><strong>Gender:</strong> ${gender}</p>
+      <p><strong>Country:</strong> ${country}</p>
+      <p><strong>Graduation:</strong> ${graduation}</p>
+      <p><strong>Entrance Year:</strong> ${entranceYear}</p>
+      <p><strong>Branch:</strong> ${branch}</p>
+    `;
+  });
+</script>
+
+</body>
+</html>
